@@ -1,0 +1,45 @@
+#include <WiFi.h>
+#include <WebServer.h>
+
+const char* ssid = "SEU_WIFI";
+const char* password = "SUA_SENHA";
+
+WebServer server(80);
+const int ledPin = 2;
+
+void handleOn() {
+  digitalWrite(ledPin, HIGH);
+  server.send(200, "text/plain", "ON");
+}
+
+void handleOff() {
+  digitalWrite(ledPin, LOW);
+  server.send(200, "text/plain", "OFF");
+}
+
+void handleStatus() {
+  int state = digitalRead(ledPin);
+  server.send(200, "application/json", String("{\"status\":") + state + "}");
+}
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(ledPin, OUTPUT);
+
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(1000);
+  }
+
+  Serial.println(WiFi.localIP());
+
+  server.on("/on", handleOn);
+  server.on("/off", handleOff);
+  server.on("/status", handleStatus);
+
+  server.begin();
+}
+
+void loop() {
+  server.handleClient();
+}

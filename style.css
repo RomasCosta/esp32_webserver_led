@@ -1,0 +1,142 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: white;
+}
+
+/* Container */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 50px 60px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    width: 280px;
+}
+
+/* Título */
+h1 {
+    margin-bottom: 35px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Toggle */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 90px;
+    height: 45px;
+}
+
+/* Esconde checkbox */
+.switch input {
+    display: none;
+}
+
+/* Estado de loading */
+.switch.loading {
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Animação pulsante */
+.switch.loading .slider {
+    animation: pulse 1s infinite;
+}
+
+/* Keyframes */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 5px rgba(255,255,255,0.2);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255,255,255,0.6);
+    }
+    100% {
+        box-shadow: 0 0 5px rgba(255,255,255,0.2);
+    }
+}
+
+/* Base do slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background: linear-gradient(135deg, #3498db, #2980b9); /* frio */
+    transition: all 0.4s ease;
+    border-radius: 45px;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Bolinha */
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 35px;
+    width: 35px;
+    left: 5px;
+    bottom: 5px;
+    background-color: white;
+    transition: all 0.4s ease;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Estado LIGADO */
+input:checked + .slider {
+    background: linear-gradient(135deg, #ff6a00, #e74c3c); /* quente */
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+}
+
+/* Movimento da bolinha */
+input:checked + .slider:before {
+    transform: translateX(45px);
+}
+
+/* Hover (interação) */
+.slider:hover {
+    filter: brightness(1.1);
+}
+
+/* Status */
+#status {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* Status dinâmico (opcional via JS) */
+.status-on {
+    color: #ffb3a7;
+}
+
+.status-off {
+    color: #a8d0ff;
+}
+
+#conexao {
+    margin-top: -15px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Online (verde) */
+.status-online {
+    color: #2ecc71;
+}
+
+/* Offline (vermelho) */
+.status-offline {
+    color: #ff6b6b;
+}

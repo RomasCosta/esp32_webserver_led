@@ -1,8 +1,8 @@
 #include <WiFi.h>
 #include <WebServer.h>
 
-const char* ssid = "SEU_WIFI";
-const char* password = "SUA_SENHA";
+const char* ssid = "meu_wifi";
+const char* password = "senha";
 
 WebServer server(80);
 const int ledPin = 2;

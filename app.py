@@ -1,9 +1,14 @@
 from flask import Flask, jsonify
 import requests
+from flask_cors import CORS
+from dotenv import load_dotenv
+import os
 
 app = Flask(__name__)
+CORS(app)
 
-ESP32_IP = "http://192.168.0.105"
+# Acessa a variável de ambiente
+ESP32_IP = os.getenv('ESP_SERVER_IP')
 TIMEOUT = 2  # segundos
 
 
@@ -20,21 +25,16 @@ def chamar_esp(endpoint):
 @app.route("/led/on")
 def led_on():
     r = chamar_esp("/on")
-
     if r:
         return jsonify({"status": True})
-    else:
-        return jsonify({"error": "ESP indisponível"}), 500
-
+    return jsonify({"status": False, "error": "offline"}), 200 # Retorne 200 para evitar o .catch do JS
 
 @app.route("/led/off")
 def led_off():
     r = chamar_esp("/off")
-
     if r:
         return jsonify({"status": False})
-    else:
-        return jsonify({"error": "ESP indisponível"}), 500
+    return jsonify({"status": True, "error": "offline"}), 200
 
 
 @app.route("/led/status")

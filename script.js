@@ -31,16 +31,25 @@ function desligar() {
 }
 
 function atualizar() {
+    // SE estiver carregando (esperando ligar/desligar), não atualiza o botão agora
+    if (carregando) return Promise.resolve(); 
+
     return fetch(`${API}/led/status`)
         .then(res => res.json())
         .then(data => {
             const status = document.getElementById("status");
             const toggle = document.getElementById("toggle");
 
-            toggle.checked = data.status;
-
-            status.innerText = "Status: " + (data.status ? "Ligado" : "Desligado");
-            status.className = data.status ? "status-on" : "status-off";
+            // Só atualiza o check se não estivermos no meio de uma transição
+            if (!carregando) {
+                toggle.checked = data.status;
+                status.innerText = "Status: " + (data.status ? "Ligado" : "Desligado");
+                status.className = data.status ? "status-on" : "status-off";
+            }
+        })
+        .catch(() => {
+            // Em caso de erro na rota de status, não limpa tudo, só avisa
+            console.log("Erro ao buscar status do LED");
         });
 }
 

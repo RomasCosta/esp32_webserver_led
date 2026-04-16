@@ -114,6 +114,15 @@ input:checked + .slider:before {
     transition: all 0.3s ease;
 }
 
+/* Status Server*/
+#status-server {
+    margin-top: 25px;
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
 /* Status dinâmico (opcional via JS) */
 .status-on {
     color: #ffb3a7;

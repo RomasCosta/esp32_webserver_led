@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Controle LED IoT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+        
+    <h1>Tela de Login</h1>
+
+    <form id="login-container" onsubmit="event.preventDefault(); fazerLogin();">
+        <input type="password" id="password" placeholder="Digite a senha" required>
+        <button type="submit">Entrar</button>
+    </form>
+
+</body>
+</html>

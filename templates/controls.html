@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle LED IoT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+    <div class="container" id="controls">
+        <h1>Controle IoT</h1>
+
+        <label class="switch" id="switch-container">
+            <input type="checkbox" id="toggle">
+            <span class="slider"></span>
+        </label>
+
+        <div class="info-panel">
+            <p id="status" class="status-off">Status: Desligado</p>
+            <hr>
+            <p id="conexao" class="status-offline">🔴 ESP32: Offline</p>
+        </div>
+        
+        <div id="logout">
+            <button onclick="fazerLogout()" style="background-color: red; color: white;">Sair</button>
+        </div>
+    </div>
+
+</body>
+</html>
